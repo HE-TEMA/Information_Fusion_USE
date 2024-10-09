@@ -60,4 +60,3 @@ The main components of the application include:
 
 - `app.py`: The main Flask application file.
 - `requirements.txt`: Lists the Python packages required to run the application.
-- `.env`: Contains environment variable configurations for the application.

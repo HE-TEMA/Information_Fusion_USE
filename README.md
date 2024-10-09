@@ -19,15 +19,15 @@ The application uses several environment variables that can be defined in the `.
 - **DEBUG**: Default is `True`.
 - **BROKER_URL**: Default is `https://orion.tema.digital-enabler.eng.it`.
 - **CALLBACK_URL**: URL for notifications. Default is `https://8d55-2a0c-5a84-720e-6900-729d-b76b-54d8-d2f1.ngrok-free.app/notify`.
--**BROKER_ENTITY_Maps4Flood_ID**: urn:ngsi-ld:USE:PDM-05:Maps4Flood:01
--**BROKER_ENTITY_Maps4Fire_ID**: urn:ngsi-ld:USE:PDM-05:Maps4Fire:01
--**BROKER_ENTITY_Maps4Object_ID**: urn:ngsi-ld:USE:PDM-05:Maps4Object:01
--**BROKER_SUBSCRIPTION_ID**: subscription123
--**MINIO_ENDPOINT**: storage.tema.digital-enabler.eng.it:443
--**MINIO_ACCESS_KEY**: D4xMAQylbJML0ppbLMtt
--**MINIO_SECRET_KEY**: rTV2pwa2PMApAzgV3tssGf7NKNVobM3MalAaSXpY
--**OBJECT_NAME**: estimated_ogm_ND.tif
--**BUCKET_NAME**: naples
+- **BROKER_ENTITY_Maps4Flood_ID**: urn:ngsi-ld:USE:PDM-05:Maps4Flood:01
+- **BROKER_ENTITY_Maps4Fire_ID**: urn:ngsi-ld:USE:PDM-05:Maps4Fire:01
+- **BROKER_ENTITY_Maps4Object_ID**: urn:ngsi-ld:USE:PDM-05:Maps4Object:01
+- **BROKER_SUBSCRIPTION_ID**: subscription123
+- **MINIO_ENDPOINT**: storage.tema.digital-enabler.eng.it:443
+- **MINIO_ACCESS_KEY**: D4xMAQylbJML0ppbLMtt
+- **MINIO_SECRET_KEY**: rTV2pwa2PMApAzgV3tssGf7NKNVobM3MalAaSXpY
+- **OBJECT_NAME**: estimated_ogm_ND.tif
+- **BUCKET_NAME**: naples
 
 The call back can be updated (the provided callback is for ngrok)
 

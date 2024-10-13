@@ -12,7 +12,7 @@ docker pull ghcr.io/he-tema/inf_fusion:latest
 ```
 ### 2. Environment Variables
 
-The application uses several environment variables that can be defined in the `.env` file. Here are the available variables:
+Here are the available variables:
 
 - **HOST**: The host address for the application  is `127.0.0.1`.
 - **PORT**: The port on which the application listens  is `5505`.
@@ -44,7 +44,6 @@ docker run  -p 5505:5505   -e HOST="127.0.0.1"   -e PORT="5505"   -e DEBUG="True
 **Explanation of the command:**
 - `-d`: Runs the container in detached mode (in the background).
 - `-p 5505:5505`: Maps port 5505 on your host to port 5505 on the container.
-- `--env-file .env`: Passes the environment variables specified in the `.env` file.
 
 ### 3. Access the Application
 

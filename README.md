@@ -18,7 +18,7 @@ Here are the available variables:
 - **PORT**: The port on which the application listens  is `5505`.
 - **DEBUG**: Default is `True`.
 - **BROKER_URL**: Default is `https://orion.tema.digital-enabler.eng.it`.
-- **CALLBACK_URL**: URL for notifications. Default is `https://8d55-2a0c-5a84-720e-6900-729d-b76b-54d8-d2f1.ngrok-free.app/notify`.
+- **CALLBACK_URL**: URL for notifications. Default is `https://informationfusion.pagekite.me/notify`.
 - **BROKER_ENTITY_Maps4Flood_ID**: urn:ngsi-ld:USE:PDM-05:Maps4Flood:01
 - **BROKER_ENTITY_Maps4Fire_ID**: urn:ngsi-ld:USE:PDM-05:Maps4Fire:01
 - **BROKER_ENTITY_Maps4Object_ID**: urn:ngsi-ld:USE:PDM-05:Maps4Object:01
@@ -37,7 +37,7 @@ The call back can be updated (the provided callback is for ngrok)
 After pulling the image, you can run the application using the following command:
 
 ```bash
-docker run  -p 5505:5505   -e HOST="127.0.0.1"   -e PORT="5505"   -e DEBUG="True"   -e BROKER_URL="https://orion.tema.digital-enabler.eng.it"   -e BROKER_ENTITY_Maps4Flood_ID="urn:ngsi-ld:USE:PDM-05:Maps4Flood:01"   -e BROKER_ENTITY_Maps4Fire_ID="urn:ngsi-ld:USE:PDM-05:Maps4Fire:01"   -e BROKER_ENTITY_Maps4Object_ID="urn:ngsi-ld:USE:PDM-05:Maps4Object:01"   -e BROKER_TYPE_ID="GeoTIFF"   -e BROKER_SUBSCRIPTION_ID="subscription123"   -e CALLBACK_URL="https://85bc-193-147-171-35.ngrok-free.app/notify"   -e MINIO_ENDPOINT="storage.tema.digital-enabler.eng.it:443"   -e MINIO_ACCESS_KEY="D4xMAQylbJML0ppbLMtt"   -e MINIO_SECRET_KEY="rTV2pwa2PMApAzgV3tssGf7NKNVobM3MalAaSXpY"   -e OBJECT_NAME="estimated_ogm_ND.tif"   -e BUCKET_NAME="naples"   -e PROCESSING_UNIT="cpu"   ghcr.io/he-tema/inf_fusion:latest
+docker run  -p 5505:5505   -e HOST="127.0.0.1"   -e PORT="5505"   -e DEBUG="True"   -e BROKER_URL="https://orion.tema.digital-enabler.eng.it"   -e BROKER_ENTITY_Maps4Flood_ID="urn:ngsi-ld:USE:PDM-05:Maps4Flood:01"   -e BROKER_ENTITY_Maps4Fire_ID="urn:ngsi-ld:USE:PDM-05:Maps4Fire:01"   -e BROKER_ENTITY_Maps4Object_ID="urn:ngsi-ld:USE:PDM-05:Maps4Object:01"   -e BROKER_TYPE_ID="GeoTIFF"   -e BROKER_SUBSCRIPTION_ID="subscription123"   -e CALLBACK_URL="https://informationfusion.pagekite.me/notify"   -e MINIO_ENDPOINT="storage.tema.digital-enabler.eng.it:443"   -e MINIO_ACCESS_KEY="D4xMAQylbJML0ppbLMtt"   -e MINIO_SECRET_KEY="rTV2pwa2PMApAzgV3tssGf7NKNVobM3MalAaSXpY"   -e OBJECT_NAME="estimated_ogm_ND.tif"   -e BUCKET_NAME="naples"   -e PROCESSING_UNIT="cpu"   ghcr.io/he-tema/inf_fusion:latest
 
 ```
 

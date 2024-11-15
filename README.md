@@ -4,50 +4,72 @@ This repository contains a Flask web application designed for PDM-tech-05 (Infor
 
 ## How to use
 
-### 1. Pull the Docker Image
-
-
+### 1. Pull the docker image
 ```bash
 docker pull ghcr.io/he-tema/inf_fusion:latest
 ```
 ### 2. Environment Variables
 
+The application uses several environment variables
+that can be passed as arguments when running the Docker container.
 Here are the available variables:
 
-- **HOST**: The host address for the application  is `0.0.0.0`.
-- **PORT**: The port on which the application listens  is `5505`.
+- **HOST**: The host address for the application. The default is `0.0.0.0`.
+- **PORT**: The port on which the application listens. The default is `5505`.
 - **DEBUG**: Default is `True`.
-- **BROKER_URL**: Default is `https://orion.tema.digital-enabler.eng.it`.
-- **CALLBACK_URL**: URL for notifications. Default is `https://informationfusion.pagekite.me/notify`.
-- **BROKER_ENTITY_Maps4Flood_ID**: urn:ngsi-ld:USE:PDM-05:Maps4Flood:01
-- **BROKER_ENTITY_Maps4Fire_ID**: urn:ngsi-ld:USE:PDM-05:Maps4Fire:01
-- **BROKER_ENTITY_Maps4Object_ID**: urn:ngsi-ld:USE:PDM-05:Maps4Object:01
-- **BROKER_SUBSCRIPTION_ID**: subscription123
-- **MINIO_ENDPOINT**: storage.tema.digital-enabler.eng.it:443
-- **MINIO_ACCESS_KEY**: D4xMAQylbJML0ppbLMtt
-- **MINIO_SECRET_KEY**: rTV2pwa2PMApAzgV3tssGf7NKNVobM3MalAaSXpY
-- **OBJECT_NAME**: estimated_ogm_ND.tif
-- **BUCKET_NAME**: naples
+- **BROKER_URL**: The URL for the Orion Context Broker. The default is `https://orion.tema.digital-enabler.eng.it`.
+- **BROKER_ENTITY_Maps4Flood_ID**: The ID for the Maps4Flood entity.
+- **BROKER_ENTITY_Maps4Fire_ID**: The ID for the Maps4Fire entity.
+- **BROKER_ENTITY_Maps4Object_ID**: The ID for the Maps4Object entity.
+- **BROKER_TYPE_ID**: The type of the broker entity. The default is `GeoTIFF`.
+- **BROKER_SUBSCRIPTION_ID**: The subscription ID for the service. The default is `subscription123`.
+- **MINIO_ENDPOINT**: The MinIO service endpoint. The default is `storage.tema.digital-enabler.eng.it:443`.
+- **MINIO_ACCESS_KEY**: The access key for MinIO storage.
+- **MINIO_SECRET_KEY**: The secret key for MinIO storage.
+- **OBJECT_NAME**: The name of the object to be processed. The default is `estimated_ogm_ND.tif`.
+- **BUCKET_NAME**: The MinIO bucket name. The default is `naples`.
+- **PROCESSING_UNIT**: The unit used for processing. The default is `cpu`.
 
-The call back can be updated (the provided callback is for ngrok)
+### New Callback URL Configuration:
 
+In addition to the existing `CALLBACK_URL` variable,
+the following variables are used to construct the callback URL dynamically:
+
+- **PUBLIC_IP_ADDRESS**: The public IP address of your cluster or host (e.g., `your.public.ip`). 
+- **BASE_PATH**: The base path for the callback URL (e.g., `/pdm05`). 
+- **API_ENDPOINT**: The final API endpoint for the callback URL (e.g., `notify`). 
+
+### Example:
+
+Here’s how the **CALLBACK_URL** is constructed at runtime:
+
+```python
+CALLBACK_URL = f"https://{PUBLIC_IP_ADDRESS}:{PORT}{BASE_PATH}/{API_ENDPOINT}"
+```
 
 ### 3. Run the Docker Container
 
 After pulling the image, you can run the application using the following command:
 
 ```bash
-docker run  -p 5505:5505   -e HOST="0.0.0.0"   -e PORT="5505"   -e DEBUG="True"   -e BROKER_URL="https://orion.tema.digital-enabler.eng.it"   -e BROKER_ENTITY_Maps4Flood_ID="urn:ngsi-ld:USE:PDM-05:Maps4Flood:01"   -e BROKER_ENTITY_Maps4Fire_ID="urn:ngsi-ld:USE:PDM-05:Maps4Fire:01"   -e BROKER_ENTITY_Maps4Object_ID="urn:ngsi-ld:USE:PDM-05:Maps4Object:01"   -e BROKER_TYPE_ID="GeoTIFF"   -e BROKER_SUBSCRIPTION_ID="subscription123"   -e CALLBACK_URL="https://informationfusion.pagekite.me/notify"   -e MINIO_ENDPOINT="storage.tema.digital-enabler.eng.it:443"   -e MINIO_ACCESS_KEY="D4xMAQylbJML0ppbLMtt"   -e MINIO_SECRET_KEY="rTV2pwa2PMApAzgV3tssGf7NKNVobM3MalAaSXpY"   -e OBJECT_NAME="estimated_ogm_ND.tif"   -e BUCKET_NAME="naples"   -e PROCESSING_UNIT="cpu"   ghcr.io/he-tema/inf_fusion:latest
-
+docker run -it -p 5505:5505 \
+  -e HOST="0.0.0.0" \
+  -e PORT="5505" \
+  -e DEBUG="True" \
+  -e BROKER_URL="https://orion.tema.digital-enabler.eng.it" \
+  -e BROKER_ENTITY_Maps4Flood_ID="urn:ngsi-ld:USE:PDM-05:Maps4Flood:01" \
+  -e BROKER_ENTITY_Maps4Fire_ID="urn:ngsi-ld:USE:PDM-05:Maps4Fire:01" \
+  -e BROKER_ENTITY_Maps4Object_ID="urn:ngsi-ld:USE:PDM-05:Maps4Object:01" \
+  -e BROKER_TYPE_ID="GeoTIFF" \
+  -e BROKER_SUBSCRIPTION_ID="subscription123" \
+  -e MINIO_ENDPOINT="storage.tema.digital-enabler.eng.it:443" \
+  -e MINIO_ACCESS_KEY="D4xMAQylbJML0ppbLMtt" \
+  -e MINIO_SECRET_KEY="rTV2pwa2PMApAzgV3tssGf7NKNVobM3MalAaSXpY" \
+  -e OBJECT_NAME="estimated_ogm_ND.tif" \
+  -e BUCKET_NAME="naples" \
+  -e PROCESSING_UNIT="cpu" \
+  -e PUBLIC_IP_ADDRESS="your.public.ip" \
+  -e BASE_PATH="/pdm05" \
+  -e API_ENDPOINT="notify" \
+  ghcr.io/he-tema/inf_fusion
 ```
-
-**Explanation of the command:**
-- `-d`: Runs the container in detached mode (in the background).
-- `-p 5505:5505`: Maps port 5505 on your host to port 5505 on the container.
-
-### 3. Application Structure
-
-The main components of the application include:
-
-- `app.py`: The main Flask application file.
-- `requirements.txt`: Lists the Python packages required to run the application.

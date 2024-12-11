@@ -71,5 +71,5 @@ docker run -it -p 5505:5505 \
   -e PUBLIC_IP_ADDRESS="your.public.ip" \
   -e BASE_PATH="/pdm05" \
   -e API_ENDPOINT="notify" \
-  ghcr.io/he-tema/inf_fusion_v02:1.3
+  ghcr.io/he-tema/inf_fusion_v02:1.5
 ```

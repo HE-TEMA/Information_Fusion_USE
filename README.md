@@ -6,7 +6,7 @@ This repository contains a Flask web application designed for PDM-tech-05 (Infor
 
 ### 1. Pull the docker image
 ```bash
-docker pull ghcr.io/he-tema/inf_fusion_v02:2.6
+docker pull ghcr.io/he-tema/inf_fusion_v02:2.8
 ```
 ### 2. Environment Variables
 
@@ -68,8 +68,8 @@ docker run -it -p 5505:5505 \
   -e OBJECT_NAME="estimated_ogm_ND.tif" \
   -e BUCKET_NAME="naples" \
   -e PROCESSING_UNIT="cpu" \
-  -e PUBLIC_IP_ADDRESS="your.public.ip" \
+  -e PUBLIC_IP_ADDRESS="tema-project.ddns.net" \
   -e BASE_PATH="pdm05" \
   -e API_ENDPOINT="notify" \
-  ghcr.io/he-tema/inf_fusion_v02:2.6
+  ghcr.io/he-tema/inf_fusion_v02:2.8
 ```

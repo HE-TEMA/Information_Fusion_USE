@@ -63,13 +63,14 @@ docker run -it -p 5505:5505 \
   -e BROKER_TYPE_ID="GeoTIFF" \
   -e BROKER_SUBSCRIPTION_ID="subscription123" \
   -e MINIO_ENDPOINT="storage.tema.digital-enabler.eng.it:443" \
-  -e MINIO_ACCESS_KEY="D4xMAQylbJML0ppbLMtt" \
-  -e MINIO_SECRET_KEY="rTV2pwa2PMApAzgV3tssGf7NKNVobM3MalAaSXpY" \
+  -e MINIO_ACCESS_KEY="AUMFK4CGDFORW7PC9URA" \
+  -e MINIO_SECRET_KEY="v9L6zs+G8Qu0UKgfMi8FNIncXtZ+ASMJrAXQwpTB" \
   -e OBJECT_NAME="estimated_ogm_ND.tif" \
-  -e BUCKET_NAME="naples" \
+  -e BUCKET_NAME="use" \
   -e PROCESSING_UNIT="cpu" \
   -e PUBLIC_IP_ADDRESS="tema-project.ddns.net" \
   -e BASE_PATH="pdm05" \
   -e API_ENDPOINT="notify" \
-  ghcr.io/he-tema/inf_fusion_v02:2.8
+  -e OpenTopography_api_key="56da0f69ae202d4d9414278b0f6537bd"
+  ghcr.io/he-tema/inf_fusion_v02:4.1
 ```

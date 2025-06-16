@@ -10,30 +10,74 @@ docker pull ghcr.io/he-tema/inf_fusion_v02:2.8
 ```
 ### 2. Environment Variables
 
-The application uses several environment variables
-that can be passed as arguments when running the Docker container.
+The application uses several environment variables  
+that can be passed as arguments when running the Docker container.  
 Here are the available variables:
 
-- **HOST**: The host address for the application. The default is `0.0.0.0`.
-- **PORT**: The port on which the application listens. The default is `5505`.
-- **DEBUG**: Default is `True`.
-- **BROKER_URL**: The URL for the Orion Context Broker. The default is `https://orion.tema.digital-enabler.eng.it`.
+- **HOST**: The host address for the application.  
+  Default: `0.0.0.0`
+
+- **PORT**: The port on which the application listens.  
+  Default: `5505`
+
+- **DEBUG**: Enables or disables debug mode.  
+  Default: `True`
+
+- **BROKER_URL**: The URL for the Orion Context Broker.  
+  Default: `https://orion.tema.digital-enabler.eng.it`
+
 - **BROKER_ENTITY_Maps4Flood_ID**: The ID for the Maps4Flood entity.
+
 - **BROKER_ENTITY_Maps4Fire_ID**: The ID for the Maps4Fire entity.
+
 - **BROKER_ENTITY_Maps4Object_ID**: The ID for the Maps4Object entity.
-- **BROKER_TYPE_ID**: The type of the broker entity. The default is `GeoTIFF`.
-- **BROKER_SUBSCRIPTION_ID**: The subscription ID for the service. The default is `subscription123`.
-- **MINIO_ENDPOINT**: The MinIO service endpoint. The default is `storage.tema.digital-enabler.eng.it:443`.
+
+- **BROKER_TYPE_ID**: The type of the broker entity.  
+  Default: `GeoTIFF`
+
+- **BROKER_SUBSCRIPTION_ID**: The subscription ID for the service.  
+  Default: `subscription123`
+
+- **CALLBACK_NGROK**: The public callback URL used by external services (e.g., from Ngrok).
+
+- **MINIO_ENDPOINT**: The MinIO service endpoint.  
+  Default: `storage.tema.digital-enabler.eng.it:443`
+
 - **MINIO_ACCESS_KEY**: The access key for MinIO storage.
+
 - **MINIO_SECRET_KEY**: The secret key for MinIO storage.
-- **OBJECT_NAME**: The name of the object to be processed. The default is `estimated_ogm_ND.tif`.
-- **BUCKET_NAME**: The MinIO bucket name. The default is `naples`.
-- **PROCESSING_UNIT**: The unit used for processing. The default is `cpu`.
+
+- **OBJECT_NAME**: The name of the object to be processed.  
+  Default: `estimated_ogm_ND.tif`
+
+- **BUCKET_NAME**: The MinIO bucket name.  
+  Default: `use`
+
+- **PROCESSING_UNIT**: The unit used for processing.  
+  Default: `cpus`
+
+- **PUBLIC_IP_ADDRESS**: The public IP address or DNS of the machine hosting the service.
+
+- **BASE_PATH**: The base URL path where the service is exposed.  
+  Default: `/pdm05/`
+
+- **API_ENDPOINT**: The endpoint that receives notifications.  
+  Default: `/notify/`
+
+- **OpenTopography_api_key**: API key used to access OpenTopography services.
+
+- **OGM_OBJ_RESOLUTION**: Resolution (in meters) for object generation tasks.  
+  Default: `20`
+
+- **OGM_ND_RESOLUTION**: Resolution (in meters) for non-drivable area generation.  
+  Default: `20`
+
+- **SCALING_FACTOR**: Scaling factor applied in processing.  
+  Default: `1`
 
 ### New Callback URL Configuration:
 
-In addition to the existing `CALLBACK_URL` variable,
-the following variables are used to construct the callback URL dynamically:
+In addition to the existing `CALLBACK_URL` variable, the following variables are used to construct the callback URL dynamically:
 
 - **PUBLIC_IP_ADDRESS**: The public IP address of your cluster or host (e.g., `your.public.ip`). 
 - **BASE_PATH**: The base path for the callback URL (e.g., `/pdm05`). 

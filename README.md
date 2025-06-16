@@ -106,7 +106,6 @@ docker run -it -p 5505:5505 \
   -e BROKER_ENTITY_Maps4Object_ID="urn:ngsi-ld:USE:PDM-05:Maps4Object:01" \
   -e BROKER_TYPE_ID="GeoTIFF" \
   -e BROKER_SUBSCRIPTION_ID="subscription123" \
-  -e CALLBACK_NGROK="https://1d87-151-35-222-183.ngrok-free.app" \
   -e MINIO_ENDPOINT="storage.tema.digital-enabler.eng.it:443" \
   -e MINIO_ACCESS_KEY="AUMFK4CGDFORW7PC9URA" \
   -e MINIO_SECRET_KEY="v9L6zs+G8Qu0UKgfMi8FNIncXtZ+ASMJrAXQwpTB" \

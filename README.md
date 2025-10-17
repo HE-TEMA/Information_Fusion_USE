@@ -38,8 +38,8 @@ Here are the available variables:
 | `OBJECT_NAME` | Object to process. | `estimated_ogm_ND.tif` |
 | `PROCESSING_UNIT` | Processing backend. Use `cpu`. | `cpu` |
 | `OpenTopography_api_key` | API key for OpenTopography. | — |
-| `OGM_OBJ_RESOLUTION` | Resolution (obj) in meters/pixel. | `20` |
-| `OGM_ND_RESOLUTION` | Resolution (nd) in meters/pixel. | `20` |
+| `OGM_OBJ_RESOLUTION` | Resolution (obj) in meters/pixel. | `5` |
+| `OGM_ND_RESOLUTION` | Resolution (nd) in meters/pixel. | `5` |
 | `SCALING_FACTOR` | Scaling factor for processing. | `1` |
 | `CALLBACK_URL` | *(Optional)* Full callback URL override (see below). | — |
 | `PUBLIC_IP_ADDRESS` | Public FQDN/IP used to construct `CALLBACK_URL`. | — |

@@ -45,8 +45,11 @@ The most relevant variables are listed below.
 | `OGM_ND_RESOLUTION` | Natural-disaster OGM resolution in meters/pixel. | `5` |
 | `OGM_UPLOAD_INTERVAL_SEC` | Minimum time between Maps4Fire/Maps4Flood uploads and entity updates. Fusion still continues locally between uploads. | `600` |
 | `SCALING_FACTOR` | Scaling factor for processing. | `1` |
-| `USE_TAKEOFF_ALTITUDE_FOR_GEOREF` | If `True`, UAV georeferencing uses takeoff/base ground altitude plus DJI `RelativeAltitude`. If `False`, it uses image metadata `GPSAltitude`. | `True` |
-| `TAKEOFF_GROUND_ALTITUDE_M` | Fallback takeoff/base ground altitude in meters above sea level. Used only when `USE_TAKEOFF_ALTITUDE_FOR_GEOREF=True` and no DEM-derived value is available. | `150.3` |
+| `USE_TAKEOFF_ALTITUDE_FOR_GEOREF` | If `True`, UAV georeferencing uses the DEM-derived or configured takeoff/base altitude plus DJI `RelativeAltitude`. If `False`, it uses image metadata `GPSAltitude`. | `True` |
+| `TAKEOFF_GROUND_ALTITUDE_M` | Fallback takeoff/base ground altitude in meters above sea level. Used only when takeoff-altitude mode is enabled and no DEM-derived value is available. | `150.3` |
+| `CORRECT_GPS_ALTITUDE_WITH_GEOID` | Converts `GPSAltitude` to DEM-compatible orthometric height when GPS-altitude mode is enabled. | `True` |
+| `GEOID_VERTICAL_CRS` | Vertical CRS/geoid reference used for the correction. | `EPSG:5773` |
+| `GEOID_GRID` | PROJ geoid grid used for the correction. | `us_nga_egm96_15.tif` |
 
 > **Important:** `PROCESSING_UNIT` must be `cpu` (not `cpus`).
 
@@ -132,7 +135,7 @@ docker run -it --rm \
   -e OGM_ND_RESOLUTION="5" \
   -e OGM_UPLOAD_INTERVAL_SEC="600" \
   -e SCALING_FACTOR="1" \
-  -e USE_TAKEOFF_ALTITUDE_FOR_GEOREF="True" \
+  -e USE_TAKEOFF_ALTITUDE_FOR_GEOREF="False" \
   -e TAKEOFF_GROUND_ALTITUDE_M="150.3" \
   -e CORRECT_GPS_ALTITUDE_WITH_GEOID="True" \
   -e GEOID_VERTICAL_CRS="EPSG:5773" \

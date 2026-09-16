@@ -134,5 +134,8 @@ docker run -it --rm \
   -e SCALING_FACTOR="1" \
   -e USE_TAKEOFF_ALTITUDE_FOR_GEOREF="True" \
   -e TAKEOFF_GROUND_ALTITUDE_M="150.3" \
+  -e CORRECT_GPS_ALTITUDE_WITH_GEOID="True" \
+  -e GEOID_VERTICAL_CRS="EPSG:5773" \
+  -e GEOID_GRID="us_nga_egm96_15.tif" \
   ghcr.io/he-tema/inf_fusion_v02:latest
 ```

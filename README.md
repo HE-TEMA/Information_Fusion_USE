@@ -1,4 +1,4 @@
-# Flask Web Application - PDM-tech-05 (Information Fusion)
+# PDM-tech-05 (Information Fusion) - Flask Web Application 
 
 This repository contains a Flask web application for the **PDM‑tech‑05 (Information Fusion)** use case. It integrates with an **Orion Context Broker** and **MinIO** object storage to process GeoTIFF inputs (e.g., Occupancy Grid Maps) and exposes a callback endpoint for notifications.
 

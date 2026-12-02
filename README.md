@@ -59,7 +59,7 @@ Object fusion:
 ## Main Components
 
 - `app.py`: application entry point; starts Flask/SocketIO, manages subscriptions, and runs the service.
-- `routes_modified_v9.py`: main notification handling, download, fusion, publication, and entity-update logic.
+- `routes_modified_v10.py`: main notification handling, download, fusion, publication, and entity-update logic.
 - `georeferencing_module.py`: georeferences UAV segmentations and detections using image metadata, DEM/takeoff altitude, and camera geometry.
 - `Kalman_filter_estimating_Objects.py`: object tracking logic.
 - `minio_client.py`: object-storage upload/download wrapper.

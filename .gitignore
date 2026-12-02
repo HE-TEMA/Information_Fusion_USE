@@ -1,0 +1,36 @@
+# Python and local environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+ENV/
+IF_module/
+ 
+# Logs and local configuration/secrets
+*.log
+.env
+.env.*
+env_vars.txt
+ 
+# IDE files
+.idea/
+.vscode/
+*.iml
+ 
+# Generated/geospatial input-output files
+*.tif
+*.tiff
+*.geotif
+*.geotiff
+*.png
+*.PNG
+*.jpg
+*.JPG
+*.jpeg
+*.JPEG
+*.json
+ 
+# Keep the PROJ geoid grid.
+!us_nga_egm96_15.tif
+
